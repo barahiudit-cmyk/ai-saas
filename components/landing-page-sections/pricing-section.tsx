@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import styles from "../../styles/PricingSection.module.css";
+import styles from "@/styles/PricingSection.module.css";
+
 
 
 type BillingType = "monthly" | "yearly";
@@ -78,15 +79,15 @@ export const PricingSection = () => {
             <h2>Simple Pricing for Modern Creators</h2>
           </div>
 
-          <div className={styles.toggle}>
-            <button data-aos="fade-up"
+          <div className={styles.toggle} data-aos="fade-up" data-aos-delay="100">
+            <button
               className={billing === "monthly" ? styles.active : ""}
               onClick={() => setBilling("monthly")}
               type="button"
             >
               Monthly
             </button>
-            <button data-aos="fade-up"
+            <button 
               className={billing === "yearly" ? styles.active : ""}
               onClick={() => setBilling("yearly")}
               type="button"

@@ -1,9 +1,10 @@
 // src/components/layout/Navbar.tsx
 "use client";
-  
+
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X, ChevronRight, Zap } from "lucide-react";
+import Image from "next/image";
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -15,28 +16,33 @@ export const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-const navLinks = [
-  { name: "Features", href: "#features" },
-  { name: "How It Works", href: "#how-it-works" },
-  { name: "Pricing", href: "#pricing" },
-  { name: "Templates", href: "#template" },
-];
+  const navLinks = [
+    { name: "Features", href: "#features" },
+    { name: "How It Works", href: "#how-it-works" },
+    { name: "Pricing", href: "#pricing" },
+    { name: "Templates", href: "#template" },
+  ];
 
   return (
     <>
-      <nav 
-        className={`navbar fixed-top transition-all duration-500 ${
-          scrolled ? "py-2" : "py-4"
-        }`}
+      <nav
+        className={`navbar fixed-top transition-all duration-500 ${scrolled ? "py-2" : "py-4"
+          }`}
       >
         <div className="container">
           <div className="navbar-custom-container d-flex align-items-stretch justify-content-between w-100">
-            
-            {/* LEFT: Logo Section */} 
+
+            {/* LEFT: Logo Section */}
             <div className="d-flex align-items-center px-3 last:border-0   border-white-10">
               <Link href="/" className="navbar-brand d-flex align-items-center gap-2 m-0">
                 <div className="logo-box">
-                  <Zap size={16} fill="black" strokeWidth={3} />
+                  <Image src="/assets/imgs/virexa-ai2.png" 
+                    alt="Virexa AI Logo"
+                    width={50}
+                    height={50}
+
+                    className="logo-image"
+                  />
                 </div>
                 <span className="logo-text">Virexa<span className="text-secondary-custom">AI</span></span>
               </Link>
@@ -45,9 +51,9 @@ const navLinks = [
             {/* CENTER: Desktop Links (Segmented) */}
             <div className="d-none d-lg-flex flex-grow-1 align-items-stretch">
               {navLinks.map((link) => (
-                <Link 
-                  key={link.name} 
-                  href={link.href} 
+                <Link
+                  key={link.name}
+                  href={link.href}
                   className="nav-segment-link d-flex align-items-center px-4  border-white-10 last:border-0  text-decoration-none text-white-80"
                 >
                   {link.name}
@@ -70,7 +76,7 @@ const navLinks = [
               </div>
 
               {/* Mobile Toggle */}
-              <button 
+              <button
                 className="d-lg-none mobile-toggle border-start border-white-10 px-3"
                 onClick={() => setIsOpen(!isOpen)}
               >
@@ -94,7 +100,7 @@ const navLinks = [
         </div>
       </nav>
 
-   
+
     </>
   );
 };

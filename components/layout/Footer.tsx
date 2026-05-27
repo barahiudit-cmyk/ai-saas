@@ -1,5 +1,5 @@
 import styles from "@/styles/Footer.module.css";
-
+import Image from "next/image";
 import {  Zap } from "lucide-react";
 
 
@@ -96,7 +96,12 @@ export const Footer=()=> {
             <div className={styles.brandColumn}>
               <a href="#" className={styles.logo}>
                 <div className="logo-box">
-                  <Zap size={16} fill="black" strokeWidth={3} />
+                  <Image src="/assets/imgs/virexa-ai2.png"
+                    alt="Virexa AI Logo"
+                    width={50}
+                    height={50}
+                    className="logo-image"
+                  />
                 </div>
               VirexaAI  
               </a>

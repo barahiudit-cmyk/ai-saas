@@ -10,6 +10,7 @@ body {
   background: #0a0a0a;
   color: white;
   font-family: Arial, Helvetica, sans-serif;
+  positon: relative;
 }
 
 html {
@@ -24,6 +25,39 @@ section {
   scroll-margin-top: 120px;
 }
 
+/* liquid cursor */
+.liquid-cursor {
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(
+    circle,
+    rgba(139, 92, 246, 0.35),
+    rgba(79, 70, 229, 0.1),
+    transparent 70%
+  );
+
+  position: fixed;
+  left: 0;
+  top: 0;
+
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+
+  pointer-events: none;
+  z-index: 1;
+
+  filter: blur(45px);
+
+  mix-blend-mode: screen;
+
+  transition:
+    left 0.15s linear,
+    top 0.15s linear;
+
+  opacity: 0.8;
+}
+
+
 /* navbar */
 /* Segmented Glass Container */
 .navbar-custom-container {
@@ -37,7 +71,7 @@ section {
 
 /* Logo Styling */
 .logo-box {
-  background: white;
+  /* background: white; */
   width: 30px;
   height: 30px;
   display: flex;
@@ -46,7 +80,10 @@ section {
   border-radius: 8px;
   box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
 }
-
+.logo-image{
+  border-radius: 8px;
+  
+}
 .logo-text {
   color: white;
   font-weight: 800;
@@ -137,15 +174,15 @@ section {
 /* Mobile Menu */
 .mobile-menu-dropdown {
   position: absolute;
-  top: 100%;
+  top: 80%;
   left: 12px;
   right: 12px;
   background: #0a0a0c;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 7px;
-  margin-top: 10px;
+  /* margin-top: 10px; */
   opacity: 0;
-  transform: translateY(-10px);
+  /* transform: translateY(-10px); */
   pointer-events: none;
   transition: all 0.3s ease;
 }
@@ -460,4 +497,64 @@ section {
 
 .animate-float {
   animation: float 4s ease-in-out infinite;
+}
+
+
+
+/* =========================
+   MOBILE OPTIMIZATION
+========================= */
+
+@media(max-width:768px){
+
+  body{
+    cursor:auto;
+  }
+
+  .liquid-cursor{
+    display:none;
+  }
+
+  .hero-title{
+    font-size:3rem!important;
+  }
+
+  .hero-subtitle{
+    font-size:1rem;
+  }
+
+  .glass-card{
+    backdrop-filter:none;
+  }
+
+  .glow-center,
+  .hero-wrapper::before{
+    filter:blur(70px);
+    opacity:.12;
+  }
+
+  .beam{
+    display:none;
+  }
+
+  .animate-wave,
+  .animate-float{
+    animation:none!important;
+  }
+
+  .feature-card:hover,
+  .glass-card:hover,
+  .premium-split-btn:hover{
+    transform:none!important;
+  }
+
+  .logo-text{
+    font-size:1rem;
+  }
+
+  .logo-box{
+    width:28px;
+    height:28px;
+  }
+
 }

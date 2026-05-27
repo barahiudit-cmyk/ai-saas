@@ -1,4 +1,6 @@
-import styles from "../../styles/TestimonialSection.module.css";
+"use client";
+
+import styles from "@/styles/TestimonialSection.module.css";
 
 const logos = [
   "LinkedIn",

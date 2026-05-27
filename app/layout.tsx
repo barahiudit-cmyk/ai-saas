@@ -3,7 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 
 import "./globals.css";
 
-import AosProvider from "@/components/layout/Animation.AOS/AOS";
+import {AosProvider} from "@/components/common/AOS";
+import { LiquidCursor } from "@/components/common/LiquidCursor";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Lumetrix AI",
+  title: "Virexa   AI",
   description: "AI-powered content generation platform",
 };
 
@@ -33,6 +34,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         
         <AosProvider />
+        <LiquidCursor />
 
         {children}
       </body>

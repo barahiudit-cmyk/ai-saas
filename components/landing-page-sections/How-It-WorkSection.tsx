@@ -1,5 +1,5 @@
 "use client";
-import React from 'react';
+// import React from 'react';
 import { Check, Play, Waves } from 'lucide-react';
 
 export const HowItWorks = () => {
@@ -63,9 +63,9 @@ export const HowItWorks = () => {
                                 <div className="bg-white rounded-3 p-2 shadow-lg float-card-left text-center" style={{ width: '70%' }}>
                                     <h4 className="h5 fw-bold text-dark mb-4">Analyzing...</h4>
                                     <div className="d-flex justify-content-center gap-1 mb-3">
-                                        {[1, 2, 3, 4, 5].map(i => (
-                                            <div key={i} className="bg-primary rounded-pill animate-wave" style={{ width: '4px', height: '30px' }}></div>
-                                        ))}
+                                        <div className="bg-primary rounded-pill animate-wave" style={{ width: '4px', height: '30px', animationDelay: '0s' }}></div>
+                                        <div className="bg-primary rounded-pill animate-wave" style={{ width: '4px', height: '30px', animationDelay: '0.2s' }}></div>
+                                        <div className="bg-primary rounded-pill animate-wave" style={{ width: '4px', height: '30px', animationDelay: '0.4s' }}></div>
                                     </div>
                                     <span className="text-muted smallest text-uppercase">Generating content</span>
                                 </div>
@@ -86,7 +86,7 @@ export const HowItWorks = () => {
                                 <div className="bg-white rounded-3 p-3 shadow-lg float-card-right bottom-15 ms-auto " style={{ width: '70%' }}>
                                     <div className="d-flex justify-content-between align-items-center mb-2">
                                         <div className="d-flex align-items-center gap-2">
-                                            <div className="bg-primary p-2 rounded-circle text-white"><Play size={8} fill="white" /></div>
+                                            <Play size={18} className="text-primary" />
                                             <span className="fw-bold text-dark small">Adam</span>
                                         </div>
                                         <span className="text-muted small mx-1">04:00</span>

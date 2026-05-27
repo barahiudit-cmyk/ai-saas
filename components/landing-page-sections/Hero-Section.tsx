@@ -3,7 +3,7 @@
 
 // import React, { useEffect, useState } from 'react';
 import { TypeAnimation } from 'react-type-animation';
-import { Features } from '@/components/layout/Features-Section';
+import { Features } from '@/components/landing-page-sections/Features-Section';
 import { ChevronRight, Sparkles } from 'lucide-react';
 
 
@@ -41,7 +41,7 @@ export const Hero = () => {
             </div>
 
             {/* Main Headline */}
-            <h1 className="hero-title display-1 fw-semibold text-white mb-4" data-aos="fade-down">
+            <h1 className="hero-title display-1 fw-semibold text-white mb-4" >
               Create Content That <br />
               <TypeAnimation
                 sequence={[
