@@ -17,8 +17,17 @@ html {
   scroll-behavior: smooth;
 }
 
-[data-aos] {
-  transition-timing-function: cubic-bezier(.16, 1, .3, 1) !important;
+/* FIX AOS MOBILE INVISIBLE ISSUE */
+
+/* MOBILE AOS FIX */
+
+@media(max-width:768px){
+
+  html:not(.aos-animate) [data-aos]{
+    opacity:1 !important;
+    transform:none !important;
+  }
+
 }
 
 section {
@@ -166,6 +175,10 @@ section {
 }
 
 .mobile-toggle {
+   position:relative;
+  z-index:999999;
+
+  pointer-events:auto;
   background: none;
   border: none;
   outline: none;
@@ -558,3 +571,27 @@ section {
   }
 
 }
+
+/* MOBILE NAVBAR FIX */
+
+.navbar{
+  z-index:999999 !important;
+}
+
+/* REMOVE HEAVY BLURS ON MOBILE */
+
+@media(max-width:768px){
+
+  .navbar-custom-container{
+    backdrop-filter:none !important;
+    background:#0a0a0f !important;
+  }
+
+  .glass-card{
+    backdrop-filter:none !important;
+  }
+
+}
+
+
+

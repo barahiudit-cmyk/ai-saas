@@ -6,18 +6,18 @@ import "aos/dist/aos.css";
 
 export const AosProvider = () => {
 
-useEffect(() => {
+  useEffect(() => {
 
-  AOS.init({
-    duration: 800,
-    once: true,
-  });
+    AOS.init({
+      duration: 700,
+      once: true,
+      easing: "ease-out",
+      mirror: false,
+    });
 
-  setTimeout(() => {
-    AOS.refresh();
-  }, 500);
+    AOS.refreshHard();
 
-}, []);
+  }, []);
 
   return null;
 }

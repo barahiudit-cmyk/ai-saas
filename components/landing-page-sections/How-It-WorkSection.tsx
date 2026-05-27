@@ -3,6 +3,7 @@
 import { Check, Play, Waves } from 'lucide-react';
 
 export const HowItWorks = () => {
+    
     return (
         <section className="py-5 how-it-work" style={{ overflow: 'hidden', minHeight: '100vh' }} id="how-it-works">
             <div className="container py-5">

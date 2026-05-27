@@ -36,7 +36,7 @@ export const Navbar = () => {
             <div className="d-flex align-items-center px-3 last:border-0   border-white-10">
               <Link href="/" className="navbar-brand d-flex align-items-center gap-2 m-0">
                 <div className="logo-box">
-                  <Image src="/assets/imgs/virexa-ai2.png" 
+                  <Image src="/assets/imgs/virexa-ai2.png"
                     alt="Virexa AI Logo"
                     width={50}
                     height={50}
@@ -63,11 +63,12 @@ export const Navbar = () => {
 
             {/* RIGHT: Actions */}
             <div className="d-flex align-items-center">
-              <Link href="/login" className="d-none d-md-block login-link px-4">
+              <Link href="/auth/login" className="d-none d-md-block login-link px-4">
                 Login
               </Link>
+            
               <div className="px-2">
-                <Link href="/signup" className="btn-premium d-flex align-items-stretch overflow-hidden">
+                <Link href="/auth/signup" className="btn-premium d-flex align-items-stretch overflow-hidden">
                   <span className="btn-text">Start Creating</span>
                   <span className="btn-icon">
                     <ChevronRight size={14} />
@@ -77,8 +78,15 @@ export const Navbar = () => {
 
               {/* Mobile Toggle */}
               <button
-                className="d-lg-none mobile-toggle border-start border-white-10 px-3"
+                type="button"
                 onClick={() => setIsOpen(!isOpen)}
+                style={{
+                  zIndex: 999999,
+                  position: "relative",
+                  pointerEvents: "auto",
+                  touchAction: "manipulation",
+                }}
+                className="d-lg-none mobile-toggle border-start border-white-10 px-3"
               >
                 {isOpen ? <X color="white" /> : <Menu color="white" />}
               </button>

@@ -1,0 +1,358 @@
+/* Typography and Global Variables */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --color-bg-dark: #000000;
+  --color-input-bg: #161618;
+  --color-input-border: #232326;
+  --color-text-primary: #ffffff;
+  --color-text-muted: #8e8e93;
+  --color-text-placeholder: #555558;
+  --color-accent-purple: #813dfc;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-primary);
+  margin: 0;
+  padding: 0;
+}
+
+.panel-wrapper {
+  padding: 20px;
+}
+
+/* LEFT PANEL GLOW GRADIENT & VIGNETTE */
+.left-panel {
+  position: relative;
+  overflow: hidden;
+
+  background:
+    linear-gradient(to bottom,
+      rgba(5, 2, 12, 0.55),
+      rgba(5, 2, 12, 0.75)),
+    url("y../../../../public/assets/imgs/auth-bg.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Common Floating Circles */
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(8px);
+  opacity: 0.7;
+  animation: float 12s ease-in-out infinite;
+}
+
+/* Small Purple Circles */
+.circle:nth-child(1) {
+  width: 140px;
+  height: 140px;
+  background: rgba(150, 80, 255, 0.18);
+  top: 8%;
+  left: 15%;
+  animation-duration: 10s;
+}
+
+.circle:nth-child(2) {
+  width: 220px;
+  height: 220px;
+  background: rgba(120, 60, 255, 0.12);
+  top: 20%;
+  right: 10%;
+  animation-duration: 14s;
+}
+
+.circle:nth-child(3) {
+  width: 180px;
+  height: 180px;
+  background: rgba(170, 90, 255, 0.1);
+  bottom: 18%;
+  left: 12%;
+  animation-duration: 16s;
+}
+
+.circle:nth-child(4) {
+  width: 260px;
+  height: 260px;
+  background: rgba(90, 50, 220, 0.12);
+  bottom: 5%;
+  right: -40px;
+  animation-duration: 18s;
+}
+
+.circle:nth-child(5) {
+  width: 100px;
+  height: 100px;
+  background: rgba(200, 140, 255, 0.14);
+  top: 45%;
+  left: 40%;
+  animation-duration: 9s;
+}
+
+/* Smooth Floating Animation */
+@keyframes float {
+  0% {
+    transform: translateY(0px) translateX(0px) scale(1);
+  }
+
+  25% {
+    transform: translateY(-20px) translateX(10px) scale(1.05);
+  }
+
+  50% {
+    transform: translateY(10px) translateX(-15px) scale(0.96);
+  }
+
+  75% {
+    transform: translateY(-10px) translateX(8px) scale(1.02);
+  }
+
+  100% {
+    transform: translateY(0px) translateX(0px) scale(1);
+  }
+}
+
+/* Soft white and dark vignette framework overlay like in the reference image */
+.vignette-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.95),
+    inset 0 0 40px rgba(255, 255, 255, 0.05);
+  z-index: 1;
+}
+
+/* Left panel content layouts */
+.logo-text {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: -0.5px;
+}
+
+.hero-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--color-text-primary);
+}
+
+.hero-subtitle {
+  font-size: 1rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.5;
+}
+
+/* STEPS WIDGETS */
+.step-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(10px);
+  padding: 14px 20px;
+  border-radius: 7px;
+  transition: all 0.3s ease;
+}
+
+.step-active {
+  background: var(--color-text-primary) !important;
+  border-color: var(--color-text-primary);
+}
+
+.step-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.step-active .step-label {
+  color: #000000 !important;
+}
+
+.step-number-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.active-badge {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+/* RIGHT PANEL FORM STYLING */
+.back-link {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.back-link:hover {
+  color: var(--color-text-primary);
+}
+
+/* RIGHT PANEL FORM STYLING */
+.form-title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.form-subtitle {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+/* Social Buttons */
+.btn-social {
+  background-color: var(--color-bg-dark);
+  border: 1px solid var(--color-input-border);
+  border-radius: 7px;
+  color: var(--color-text-primary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 10px 16px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-social:hover {
+  background-color: #111112;
+  border-color: #3a3a3c;
+  color: var(--color-text-primary);
+}
+
+/* Divider "Or" line */
+.divider-container {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: var(--color-text-placeholder);
+  font-size: 0.85rem;
+}
+
+.divider-container::before,
+.divider-container::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid var(--color-input-border);
+}
+
+.divider-text {
+  padding: 0 15px;
+  font-size: 0.85rem;
+  color: #4a4a4c;
+}
+
+/* Input Fields */
+.form-label-custom {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.forgot-password-link {
+  font-size: 0.8rem;
+  color: var(--color-accent-purple);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.forgot-password-link:hover {
+  text-decoration: underline;
+}
+
+.form-input-custom {
+  background-color: var(--color-input-bg) !important;
+  border: 1px solid var(--color-input-border) !important;
+  border-radius: 7px !important;
+  color: var(--color-text-primary) !important;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input-custom:focus {
+  border-color: var(--color-accent-purple) !important;
+  outline: none;
+  box-shadow: 0 0 0 1px var(--color-accent-purple);
+}
+
+.form-input-custom::placeholder {
+  color: var(--color-text-placeholder) !important;
+}
+
+/* Password eye button positioning */
+.password-toggle-btn {
+  z-index: 5;
+  outline: none;
+  box-shadow: none;
+}
+
+.password-toggle-btn:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Primary Submit Button */
+.btn-primary-custom {
+  background-color: var(--color-text-primary);
+  color: var(--color-bg-dark);
+  border: none;
+  border-radius: 7px;
+  padding: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+
+
+}
+
+.btn-primary-custom:hover {
+  opacity: 0.9;
+
+  border: 1px solid var(--color-text-primary);
+  color: var(--color-text-primary);
+}
+
+/* Bottom Sign up switcher */
+.footer-switch-text {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.signup-link {
+  color: var(--color-text-primary);
+  text-decoration: none;
+  font-weight: 600;
+  margin-left: 5px;
+}
+
+.signup-link:hover {
+  text-decoration: underline;
+}
+
+/* Responsiveness overrides for cleaner display on small screens */
+@media (max-width: 991.98px) {
+  .left-panel {
+    display: none !important;
+  }
+}

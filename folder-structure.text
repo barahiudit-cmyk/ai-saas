@@ -1,0 +1,93 @@
+src/
+│
+├── app/
+│   ├── layout.tsx
+│   ├── page.tsx
+│   ├── globals.css
+│   │
+│   ├── (auth)/
+│   │   ├── login/
+│   │   └── signup/
+│   │
+│   └── dashboard/
+│       ├── page.tsx
+│       ├── analytics/
+│       ├── settings/
+│       └── workspace/
+│
+├── components/
+│   │
+│   ├── common/
+│   │   ├── Button.tsx
+│   │   ├── Input.tsx
+│   │   ├── Modal.tsx
+│   │   ├── Cursor.tsx
+│   │   ├── Loader.tsx
+│   │   └── SectionHeading.tsx
+│   │
+│   ├── layout/
+│   │   ├── Navbar.tsx
+│   │   ├── Footer.tsx
+│   │   └── Container.tsx
+│   │
+│   ├── sections/
+│   │   ├── Hero.tsx
+│   │   ├── Features.tsx
+│   │   ├── HowItWorks.tsx
+│   │   ├── DashboardPreview.tsx
+│   │   ├── PricingSection.tsx
+│   │   ├── TestimonialSection.tsx
+│   │   ├── FAQSection.tsx
+│   │   └── CTASection.tsx
+│   │
+│   └── dashboard/
+│       ├── Sidebar.tsx
+│       ├── Topbar.tsx
+│       ├── AnalyticsCard.tsx
+│       ├── ContentEditor.tsx
+│       ├── Workspace.tsx
+│       └── Charts.tsx
+│
+├── hooks/
+│   ├── useCursor.ts
+│   ├── useScroll.ts
+│   └── useTheme.ts
+│
+├── lib/
+│   ├── utils.ts
+│   ├── constants.ts
+│   └── animations.ts
+│
+├── services/
+│   ├── api.ts
+│   ├── auth.ts
+│   └── content.ts
+│
+├── styles/
+│   ├── globals.css
+│   ├── animations.css
+│   ├── variables.css
+│   │
+│   ├── Navbar.module.css
+│   ├── Footer.module.css
+│   ├── PricingSection.module.css
+│   ├── FAQSection.module.css
+│   └── TestimonialSection.module.css
+│
+├── public/
+│   ├── assets/
+│   │   ├── imgs/
+│   │   ├── icons/
+│   │   └── videos/
+│   │
+│   └── favicon.ico
+│
+├── types/
+│   ├── index.ts
+│   ├── api.ts
+│   └── content.ts
+│
+└── data/
+    ├── pricing.ts
+    ├── testimonials.ts
+    └── faq.ts

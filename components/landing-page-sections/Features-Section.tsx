@@ -75,9 +75,7 @@ export const Features = () => {
         </div>
       </div>
 
-      {/* <style jsx>{`
-       
-      `}</style> */}
+     
     </section>
   );
 };

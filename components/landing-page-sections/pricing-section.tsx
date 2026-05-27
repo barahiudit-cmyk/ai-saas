@@ -65,7 +65,7 @@ export const PricingSection = () => {
   const [billing, setBilling] = useState<BillingType>("monthly");
 
   return (
-    <section className={styles.pricingSection} id="pricing">
+    <section className={`${styles.pricingSection} bg-black`} id="pricing">
       <div className={styles.backgroundText} >PRICING</div>
 
       <div className={`${styles.container} container `}>

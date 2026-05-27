@@ -9,7 +9,7 @@ import {
 import Image from 'next/image';
 export const DashboardPreview = () => {
     return (
-        <section className="relative w-full pb-4 md:py-32 px-6 dashboard-preview-section overflow-hidden" id="template">
+        <section className="relative w-full pb-4 md:py-32 px-6 dashboard-preview-section bg-black overflow-hidden" id="template">
             {/* Background Decorative Glow */}
             <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[600px] h-[600px] bg-indigo-500/10 rounded-full blur-[120px] pointer-events-none" />
 

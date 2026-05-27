@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
 import "./globals.css";
 
-import {AosProvider} from "@/components/common/AOS";
+import { AosProvider } from "@/components/common/AOS";
 import { LiquidCursor } from "@/components/common/LiquidCursor";
 
 const geistSans = Geist({
@@ -17,8 +17,14 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Virexa   AI",
+  title: "Virexa AI",
   description: "AI-powered content generation platform",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
 };
 
 export default function RootLayout({
@@ -26,15 +32,20 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable}`}
     >
-      <body className="min-h-full flex flex-col">
-        
+      
+      <body>
         <AosProvider />
-        <LiquidCursor />
+
+        {/* HIDE CURSOR ON MOBILE */}
+          <div className="hidden md:block">
+            <LiquidCursor />
+          </div>
 
         {children}
       </body>
